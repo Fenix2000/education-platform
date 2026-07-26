@@ -1,0 +1,22 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Python (пригодится с этапа 3)
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.env
+
+# Node (пригодится с этапа 6)
+node_modules/
+dist/
+build/
+
+# Логи
+*.log

@@ -1,0 +1,64 @@
+const burger = document.querySelector('.burger');
+const nav = document.querySelector('nav');
+
+if (burger && nav) {
+    burger.addEventListener('click', function () {
+        nav.classList.toggle('nav-open');
+    });
+}
+
+const subjectsSection = document.querySelector('.subjects');
+
+if (subjectsSection) {
+    subjectsSection.addEventListener('click', function (event) {
+        const card = event.target.closest('.subject-card');
+        if (!card) return;
+
+        const title = card.querySelector('h3');
+        if (title) {
+            console.log('Предмет:', title.textContent);
+        }
+    });
+}
+
+const form = document.querySelector('form');
+
+if (form) {
+    form.addEventListener('submit', function (event) {
+        event.preventDefault(); // блокируем отправку
+
+        const nameInput = form.querySelector('#name');
+        const errorSpan = nameInput.nextElementSibling; // или создавать динамически
+
+        // Убираем предыдущую ошибку
+        if (errorSpan && errorSpan.classList.contains('error')) {
+            errorSpan.textContent = '';
+        }
+
+        const nameValue = nameInput.value.trim();
+
+        if (nameValue.length < 2) {
+            // Создаём span ошибки, если его нет
+            let error = form.querySelector('.error');
+            if (!error) {
+                error = document.createElement('span');
+                error.classList.add('error');
+                error.style.color = 'red';
+                nameInput.after(error);
+            }
+            error.textContent = 'Имя должно содержать минимум 2 символа';
+            return; // не даём форме уйти дальше
+        }
+
+        // Если всё ок — собираем данные
+        const formData = {
+            name: nameInput.value.trim(),
+            email: form.querySelector('#email').value.trim(),
+            phone: form.querySelector('#phone').value.trim(),
+            comment: form.querySelector('#comment').value.trim(),
+            subject: form.querySelector('#subject').value
+        };
+
+        console.log('Данные формы:', formData);
+    });
+}
