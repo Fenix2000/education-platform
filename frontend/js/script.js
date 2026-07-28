@@ -1,3 +1,25 @@
+const subjects = [
+    {title: 'Физика', description: 'Материалы по физике'},
+    {title:'Математика' , description:'Материалы по математике'},
+    {title: 'Информатика', description: 'Материалы по информатике'},
+];
+console.log(subjects);
+
+const {title, description} = subjects[0];
+console.log(title);
+console.log(description);
+
+const cardsHtml = subjects.map(function(subject){
+    return `
+        <article class="subject-card">
+            <h3>${subject.title}</h3>
+            <p>${subject.description}</p>
+        </article>`
+
+});
+console.log(cardsHtml);
+document.querySelector('.subjects').innerHTML=cardsHtml.join('');
+
 const burger = document.querySelector('.burger');
 const nav = document.querySelector('nav');
 
