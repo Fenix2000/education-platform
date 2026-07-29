@@ -14,6 +14,7 @@ const cardsHtml = subjects.map(function(subject){
         <article class="subject-card">
             <h3>${subject.title}</h3>
             <p>${subject.description}</p>
+            <a href="#">Подробнее</a>
         </article>`
 
 });
@@ -38,7 +39,11 @@ if (subjectsSection) {
 
         const title = card.querySelector('h3');
         if (title) {
-            console.log('Предмет:', title.textContent);
+            const subject = subjects.find(function(item){
+                return item.title === title.textContent;
+
+            });
+            console.log('Найденный предмет:', subject);
         }
     });
 }
@@ -84,3 +89,9 @@ if (form) {
         console.log('Данные формы:', formData);
     });
 }
+
+const found = subjects.find(function(subject){
+    return subject.title ==='Математика';
+
+});
+console.log(found);
