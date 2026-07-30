@@ -3,11 +3,10 @@ const subjects = [
     {title:'Математика' , description:'Материалы по математике'},
     {title: 'Информатика', description: 'Материалы по информатике'},
 ];
-console.log(subjects);
+
 
 const {title, description} = subjects[0];
-console.log(title);
-console.log(description);
+
 
 const cardsHtml = subjects.map(function(subject){
     return `
@@ -18,7 +17,7 @@ const cardsHtml = subjects.map(function(subject){
         </article>`
 
 });
-console.log(cardsHtml);
+
 document.querySelector('.subjects').innerHTML=cardsHtml.join('');
 
 const burger = document.querySelector('.burger');
@@ -45,6 +44,7 @@ if (subjectsSection) {
             });
             console.log('Найденный предмет:', subject);
         }
+        
     });
 }
 
@@ -86,12 +86,21 @@ if (form) {
             subject: form.querySelector('#subject').value
         };
 
-        console.log('Данные формы:', formData);
+        
     });
 }
 
-const found = subjects.find(function(subject){
-    return subject.title ==='Математика';
+
+
+
+const foundOne = subjects.find(function (subject){
+    return subject.title.includes('а');
 
 });
-console.log(found);
+
+const foundMany = subjects.filter(function (subject){
+    return subject.title.includes('а');
+});
+
+console.log('find:', foundOne);
+console.log('filter',foundMany);
